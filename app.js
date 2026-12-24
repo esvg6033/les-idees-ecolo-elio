@@ -54,3 +54,40 @@ function renderProgress(){
 }
 $('#challenge-list').addEventListener('change',e=>{if(!e.target.matches('[data-mission]'))return;const i=Number(e.target.dataset.mission);e.target.checked?checked.add(i):checked.delete(i);write('elio-challenge',[...checked]);renderProgress();$('[data-mission="'+i+'"]').focus()});
 render();renderProgress();
+
+const quizQuestions=[
+ {q:'Avant de jeter un emballage, que faut-il vérifier ?',a:['Les consignes de tri de sa commune','Sa couleur uniquement','Le prix du produit'],correct:0,why:'Les consignes peuvent varier selon les lieux. Affichez celles de votre commune près des bacs.'},
+ {q:'Quel geste évite souvent de gaspiller de la nourriture ?',a:['Remplir le frigo sans regarder','Planifier les repas après avoir vérifié les placards','Jeter les légumes un peu mous'],correct:1,why:'Faire l’inventaire aide à acheter les bonnes quantités et à utiliser les aliments disponibles.'},
+ {q:'Quand lancer le lave-linge ?',a:['À chaque vêtement porté','Toujours à 90 °C','Avec une charge adaptée et un programme compatible'],correct:2,why:'Regrouper les textiles compatibles évite des cycles inutiles. Respectez leurs étiquettes.'},
+ {q:'Comment réagir à un robinet qui fuit ?',a:['Signaler la fuite pour la faire réparer','Augmenter le débit','Laisser couler'],correct:0,why:'Une fuite peut gaspiller de l’eau en continu. Prévenez la personne chargée des réparations.'},
+ {q:'Pour une petite distance, quel déplacement évite les émissions directes d’une voiture ?',a:['Faire tourner le moteur à l’arrêt','Marcher ou prendre le vélo si possible','Faire un détour en voiture'],correct:1,why:'La marche et le vélo sont de bonnes options quand le trajet et les capacités de chacun le permettent.'},
+ {q:'Que faire d’un objet encore utilisable dont tu ne veux plus ?',a:['Le jeter systématiquement','Le laisser dehors sous la pluie','Le donner ou le proposer à un échange'],correct:2,why:'Le réemploi prolonge la vie des objets. En coloc, demandez l’accord du propriétaire de l’objet.'},
+ {q:'Quel est un bon réflexe pour les lumières des pièces vides ?',a:['Les éteindre','Les laisser allumées toute la journée','Les allumer davantage'],correct:0,why:'Éteindre les lumières inutiles réduit la consommation d’électricité.'},
+ {q:'Où vérifier ce qui va dans le compost partagé ?',a:['Dans les consignes du composteur local','Uniquement sur la couleur des déchets','En ajoutant tous les emballages'],correct:0,why:'Les matières acceptées dépendent du dispositif. Suivez ses consignes pour garder un compost sain.'}
+];
+let quizIndex=0,quizScore=0,quizAnswer=null;
+function showQuiz(){
+ const panel=$('#quiz-panel');
+ if(quizIndex===quizQuestions.length){
+  panel.innerHTML='<div class="quiz-progress">QUIZ TERMINÉ</div><h3 class="quiz-question" tabindex="-1">Score : '+quizScore+' / '+quizQuestions.length+'</h3><p>Merci d’avoir joué ! Relance le quiz pour réviser les gestes en coloc.</p><button class="quiz-action" type="button" data-quiz-restart>Rejouer ↻</button>';
+  return;
+ }
+ const item=quizQuestions[quizIndex];
+ panel.innerHTML='<div class="quiz-progress">QUESTION '+(quizIndex+1)+' / '+quizQuestions.length+'</div><h3 class="quiz-question" tabindex="-1">'+item.q+'</h3><div class="quiz-options">'+item.a.map((a,i)=>'<button class="quiz-option" type="button" data-quiz-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('')+'</div><div class="quiz-feedback" role="status" aria-live="polite"></div>';
+}
+$('#quiz-panel').addEventListener('click',e=>{
+ const panel=$('#quiz-panel'),item=quizQuestions[quizIndex];
+ const answer=e.target.closest('[data-quiz-answer]');
+ if(answer&&item&&quizAnswer===null){
+  quizAnswer=Number(answer.dataset.quizAnswer);
+  if(quizAnswer===item.correct)quizScore++;
+  panel.querySelectorAll('[data-quiz-answer]').forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add('correct');else if(i===quizAnswer)b.classList.add('incorrect')});
+  panel.querySelector('.quiz-feedback').innerHTML='<strong>'+(quizAnswer===item.correct?'Bien joué !':'Pas tout à fait.')+'</strong><p>'+item.why+'</p><button class="quiz-action" type="button" data-quiz-next>'+(quizIndex===quizQuestions.length-1?'Voir mon score':'Question suivante →')+'</button>';
+  panel.querySelector('[data-quiz-next]').focus();
+ }else if(e.target.closest('[data-quiz-next]')){
+  quizIndex++;quizAnswer=null;showQuiz();panel.querySelector('.quiz-question').focus();
+ }else if(e.target.closest('[data-quiz-restart]')){
+  quizIndex=0;quizScore=0;quizAnswer=null;showQuiz();panel.querySelector('.quiz-question').focus();
+ }
+});
+showQuiz();
