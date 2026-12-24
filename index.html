@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5eb">
+<meta name="description" content="Des tutos écolo simples et solidaires pour les grandes colocs, par Elio.">
+<title>Les idées écolo d’Elio — Le guide des grandes colocs</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="#accueil" aria-label="Les idées écolo d’Elio, accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 24 13 35 9 30 20 38 25 26 27 22 37 16 28 5 31 9 20 3 14 15 13Z" fill="#d9fa68" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 21c7 2 12-1 16-7-1 9-5 14-13 13m0 0 9-9" fill="#a484ef" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Écolo<span class="brand-dot">.</span>Elio</span></a>
+<nav aria-label="Navigation principale"><a href="#tutos">Les tutos</a><a href="#defi">Défi coloc</a><button id="favorites-nav" class="nav-fav" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favoris <span id="fav-count">0</span></button></nav>
+</div>
+</header>
+<main id="accueil" class="page">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<div class="eyebrow"><span class="pulse"></span> LE GUIDE DES GRANDES COLOCS</div>
+<h1 id="hero-title">Les idées écolo<br><span class="highlight">d’Elio<span class="period">.</span></span></h1>
+<p>Plus on est en coloc, plus on peut faire la différence. Des tutos faciles pour vivre ensemble et réduire notre empreinte.</p>
+<a class="primary" href="#tutos">Explorer les tutos <span aria-hidden="true">↗</span></a>
+</div>
+<div class="hero-art"><img src="coloc.svg" alt="Illustration d’un salon de coloc avec des plantes, un canapé et des bacs de tri"><span class="art-label">La coloc verte ✳</span></div>
+</section>
+<section class="tutorials" id="tutos" aria-labelledby="tutos-title">
+<div class="section-top"><div><div class="kicker"><span class="kicker-line"></span> LA BOÎTE À OUTILS</div><h2 id="tutos-title">Les tutos de la coloc<span class="period">.</span></h2></div><p>Des gestes simples, à faire ensemble.</p></div>
+<div class="controls"><div id="filters" class="filters" aria-label="Filtrer les tutos"></div><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Chercher un tuto" aria-label="Chercher un tuto"></label></div>
+<div id="results" class="results" aria-live="polite"></div>
+<div id="cards" class="cards"></div>
+</section>
+<section class="challenge" id="defi" aria-labelledby="challenge-title">
+<div><div class="kicker"><span class="kicker-line"></span> À PLUSIEURS C’EST MIEUX</div><h2 id="challenge-title">Le défi coloc<span class="period">.</span></h2><p>Une semaine pour installer de bonnes habitudes. Cochez les missions au fur et à mesure.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" aria-live="polite"></div></div>
+<div id="challenge-list" class="challenge-list"></div>
+</section>
+</main>
+<footer><span>Écolo.Elio ✳</span><span>Fait pour les colocs qui bougent.</span><a href="#accueil">Retour en haut ↑</a></footer>
+<dialog id="detail"><div id="detail-content"></div></dialog>
+</body>
+</html>
+
