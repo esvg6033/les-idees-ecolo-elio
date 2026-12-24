@@ -13,7 +13,7 @@
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="#accueil" aria-label="Les idées écolo d’Elio, accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 24 13 35 9 30 20 38 25 26 27 22 37 16 28 5 31 9 20 3 14 15 13Z" fill="#d9fa68" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 21c7 2 12-1 16-7-1 9-5 14-13 13m0 0 9-9" fill="#a484ef" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Écolo<span class="brand-dot">.</span>Elio</span></a>
-<nav aria-label="Navigation principale"><a href="#tutos">Les tutos</a><a href="#defi">Défi coloc</a><button id="favorites-nav" class="nav-fav" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favoris <span id="fav-count">0</span></button></nav>
+<nav aria-label="Navigation principale"><a href="#tutos">Les tutos</a><a href="#defi">Défi coloc</a><a href="#quiz">Quiz</a><button id="favorites-nav" class="nav-fav" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favoris <span id="fav-count">0</span></button></nav>
 </div>
 </header>
 <main id="accueil" class="page">
@@ -31,6 +31,13 @@
 <div class="controls"><div id="filters" class="filters" aria-label="Filtrer les tutos"></div><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Chercher un tuto" aria-label="Chercher un tuto"></label></div>
 <div id="results" class="results" aria-live="polite"></div>
 <div id="cards" class="cards"></div>
+</section>
+<section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+<div class="kicker"><span class="kicker-line"></span> TESTE TES CONNAISSANCES</div>
+<h2 id="quiz-title">Le quiz écolo<span class="period">.</span></h2>
+<p>8 questions pour apprendre les bons gestes en coloc. À toi de jouer !</p>
+<div id="quiz-panel" class="quiz-panel"></div>
+<noscript>Active JavaScript pour jouer au quiz.</noscript>
 </section>
 <section class="challenge" id="defi" aria-labelledby="challenge-title">
 <div><div class="kicker"><span class="kicker-line"></span> À PLUSIEURS C’EST MIEUX</div><h2 id="challenge-title">Le défi coloc<span class="period">.</span></h2><p>Une semaine pour installer de bonnes habitudes. Cochez les missions au fur et à mesure.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" aria-live="polite"></div></div>
