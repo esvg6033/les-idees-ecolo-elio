@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" fill="none">
+<defs>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#29223c" opacity=".17"/></pattern>
+</defs>
+<!-- playful backdrop -->
+<path d="M66 261C33 194 82 92 174 60c92-35 235-17 300 56 60 66 40 158-28 204-95 61-330 34-380-59Z" fill="#c6b5fb"/>
+<path d="M66 261C33 194 82 92 174 60c92-35 235-17 300 56 60 66 40 158-28 204-95 61-330 34-380-59Z" fill="url(#dots)"/>
+<g stroke="#29223c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- room floor and walls -->
+<path d="m105 248 201-82 182 91-204 93Z" fill="#e1fc70"/>
+<path d="M105 248V115l201-78v129Z" fill="#fff5df"/>
+<path d="M306 37 488 126v131l-182-91Z" fill="#ffb5a4"/>
+<path d="m105 248 179 102 204-93" fill="none"/>
+<!-- window -->
+<path d="m133 132 89-34v78l-89 35Z" fill="#9adcf0"/>
+<path d="m139 136 77-29v65l-77 30Z" fill="#bcecf7"/>
+<path d="m177 122 1 66m-39-22 77-29" />
+<path d="m146 181 12-19 13 9 15-24 24 11" fill="#85b9a2"/>
+<path d="m194 129 3-5 5 1 1 5-5 4Z" fill="#ffe36b" stroke-width="2"/>
+<!-- wall art -->
+<path d="m240 94 43-16v47l-43 16Z" fill="#ef8cbd"/>
+<path d="m247 101 29-11v27l-29 12Z" fill="#fff5df" stroke-width="2"/>
+<path d="m252 119 7-13 6 6 7-12" stroke-width="2"/>
+<!-- right shelves -->
+<path d="m336 108 104 50 0 7-104-49Z" fill="#9469d9"/>
+<path d="m350 103 4-22 9 5-4 22Z" fill="#e1fc70"/>
+<path d="m362 109 5-21 8 4-4 22Z" fill="#fff5df"/>
+<path d="m377 116 0-19 8 4 0 20Z" fill="#6b9b66"/>
+<path d="m398 126 2-13 18 9 2 14Z" fill="#ffdf68"/>
+<path d="m414 116 4-10m-9 7-3-9" stroke="#507746"/>
+<!-- sofa -->
+<path d="m223 239 4-35 65-27 53 24 1 41-69 32Z" fill="#8f69e3"/>
+<path d="m230 211 47 24 62-27-48-23Z" fill="#c3a5ff"/>
+<path d="m228 229 48 25 68-30-1 22-67 31-48-27Z" fill="#a17ae9"/>
+<path d="m276 255 0 22m-44-35-3 15m111-16 2 12" />
+<path d="m240 210 12-15 22 10-10 15Z" fill="#ffb5a4"/>
+<!-- table -->
+<path d="m169 273 4 28 7 3 2-24m41 2 0 23 7 3 5-29" fill="#8d604e"/>
+<path d="m151 263 49-20 50 24-49 23Z" fill="#ffdc72"/>
+<path d="m151 263 0 7 50 27 49-23 0-7-49 23Z" fill="#eab95b"/>
+<path d="m183 258 11-5 11 5-11 5Z" fill="#fff5df" stroke-width="2"/>
+<path d="m213 262 7-3 6 3-7 4Z" fill="#ff8e83" stroke-width="2"/>
+<!-- plant -->
+<path d="m107 253 6 27 18 8 17-8 4-26-23 9Z" fill="#f28e68"/>
+<path d="m129 263 2 25m-3-27c-4-28-9-46-24-58m26 57c5-32 19-46 30-58m-30 52c0-23 2-42 9-59"/>
+<path d="M119 235c-21-1-30-12-30-29 19 1 31 12 30 29Z" fill="#77a85c"/>
+<path d="M140 230c4-20 17-29 32-30-1 17-13 28-32 30Z" fill="#86b967"/>
+<path d="M132 221c-9-14-6-27 7-38 10 14 9 26-7 38Z" fill="#a5ce69"/>
+<!-- recycling bins -->
+<path d="m373 257 30-13 27 13-29 15Z" fill="#75a4ea"/>
+<path d="m373 257 5 36 23 13 0-34Z" fill="#6b96df"/>
+<path d="m401 272 29-15-5 35-24 14Z" fill="#5283d0"/>
+<path d="m378 255 24-10 23 12-24 11Z" fill="#b9d1ff"/>
+<path d="m430 276 21-10 25 12-24 12Z" fill="#efb95d"/>
+<path d="m430 276 4 31 18 12 0-29Z" fill="#e6a94f"/>
+<path d="m452 290 24-12-4 29-20 12Z" fill="#f3c367"/>
+<path d="m434 274 18-8 21 11-20 10Z" fill="#ffe099"/>
+<!-- rug -->
+<path d="m247 301 64-29 65 34-65 31Z" fill="#ffa4c4"/>
+<path d="m260 302 51 27 51-24m-91-8 40 22 39-18" stroke-width="2"/>
+</g>
+<!-- floating doodles -->
+<g stroke="#29223c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="m74 98 4-15 5 15 15 5-15 5-5 15-4-15-14-5Z" fill="#e1fc70"/>
+<path d="m463 78 4-12 4 12 12 4-12 4-4 12-4-12-12-4Z" fill="#e1fc70"/>
+<path d="m493 105 9-7m-2 17 12-2m-42 209 11 5m-19 0 5 10"/>
+</g>
+</svg>
