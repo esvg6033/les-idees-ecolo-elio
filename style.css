@@ -22,3 +22,26 @@
 .quiz-action{border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:white;padding:10px 16px;font-weight:750;margin-top:14px}
 .quiz-action:hover{background:#49346e}
 @media(max-width:600px){.quiz-section{padding:20px;margin-top:35px}.quiz-panel{padding:15px}}
+
+.jury-section{margin-top:52px;background:#ffe0a6;border:2px solid var(--ink);border-radius:22px;padding:30px 35px;box-shadow:0 4px 0 var(--ink)}
+.jury-intro{margin:10px 0 20px;color:var(--muted);max-width:680px}
+.jury-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.jury-box{background:var(--white);border:1.5px solid var(--ink);border-radius:16px;padding:20px;min-width:0}
+.jury-box h3{margin:0 0 12px;font-size:23px;letter-spacing:-.04em}
+.jury-inline-row{display:flex;gap:8px;margin-top:5px}
+.jury-box input,.jury-box select{border:1.5px solid #a69bb7;border-radius:9px;padding:9px 10px;background:var(--paper);color:var(--ink);min-width:0;width:100%}
+.jury-btn{border:1.5px solid var(--ink);border-radius:9px;background:var(--ink);color:white;padding:9px 13px;font-weight:750;white-space:nowrap}
+.jury-btn:hover{background:#49346e}.jury-btn:disabled{opacity:.55}
+.jury-small{font-size:13px;color:var(--muted);margin:8px 0}
+.member-list{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}
+.member-chip{display:inline-flex;align-items:center;gap:7px;background:#e6d9ff;border:1px solid #9a88bc;border-radius:30px;padding:4px 9px;font-weight:650;font-size:14px;overflow-wrap:anywhere}
+.member-remove{border:0;background:transparent;font-size:17px;line-height:1;padding:2px;color:var(--ink)}
+.jury-form{display:grid;gap:10px}.jury-form label,.jury-inline label,#share-field label{font-size:14px;font-weight:700}
+.jury-form select{display:block;margin-top:4px}.jury-form button{justify-self:start}
+.jury-message{font-size:14px;font-weight:700;margin-top:9px}
+.jury-entry{border:1px solid #c9c1d2;border-radius:12px;padding:12px;margin:8px 0;background:var(--paper);overflow-wrap:anywhere}
+.jury-entry strong{font-size:18px}.jury-entry p{font-size:14px;color:var(--muted)}
+.jury-share{border-top:1px solid #c9c1d2;padding-top:16px;margin-top:18px}.jury-share h3{margin-bottom:5px}
+#share-field{margin-top:10px}#jury-url{margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:700px){.jury-grid{grid-template-columns:1fr}.jury-section{padding:20px;margin-top:35px}.jury-box{padding:15px}nav{flex-wrap:wrap}}
