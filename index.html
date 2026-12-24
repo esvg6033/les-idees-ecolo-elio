@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#f7f5eb">
 <meta name="description" content="Des tutos écolo simples et solidaires pour les grandes colocs, par Elio.">
 <title>Les idées écolo d’Elio — Le guide des grandes colocs</title>
-<link rel="stylesheet" href="style.css?v=quiz1">
-<script src="app.js?v=quiz1" defer></script>
+<link rel="stylesheet" href="style.css?v=coloc1">
+<script src="app.js?v=coloc1" defer></script>
 </head>
 <body>
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="#accueil" aria-label="Les idées écolo d’Elio, accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 24 13 35 9 30 20 38 25 26 27 22 37 16 28 5 31 9 20 3 14 15 13Z" fill="#d9fa68" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 21c7 2 12-1 16-7-1 9-5 14-13 13m0 0 9-9" fill="#a484ef" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Écolo<span class="brand-dot">.</span>Elio</span></a>
-<nav aria-label="Navigation principale"><a href="#tutos">Les tutos</a><a href="#defi">Défi coloc</a><a href="#quiz">Quiz</a><button id="favorites-nav" class="nav-fav" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favoris <span id="fav-count">0</span></button></nav>
+<nav aria-label="Navigation principale"><a href="#tutos">Les tutos</a><a href="#defi">Défi coloc</a><a href="#quiz">Quiz</a><a href="#jury">La coloc</a><button id="favorites-nav" class="nav-fav" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favoris <span id="fav-count">0</span></button></nav>
 </div>
 </header>
 <main id="accueil" class="page">
@@ -38,6 +38,35 @@
 <p>8 questions pour apprendre les bons gestes en coloc. À toi de jouer !</p>
 <div id="quiz-panel" class="quiz-panel"></div>
 <noscript>Active JavaScript pour jouer au quiz.</noscript>
+</section>
+<section class="jury-section" id="jury" aria-labelledby="jury-title">
+<div class="kicker"><span class="kicker-line"></span> LE JEU DES COLOCS</div>
+<h2 id="jury-title">Les étoiles vertes<span class="period">.</span></h2>
+<p class="jury-intro">Ajoutez vos pseudos et donnez-vous des feuilles pour vos écogestes. Le but, c’est de rigoler et de s’encourager !</p>
+<div class="jury-grid">
+<div class="jury-box">
+<h3>1. Inviter la coloc</h3>
+<form id="member-form" class="jury-inline"><label for="member-name">Pseudo</label><div class="jury-inline-row"><input id="member-name" maxlength="24" required placeholder="Ex. Léo"><button class="jury-btn" type="submit">Ajouter +</button></div></form>
+<p class="jury-small">Utilisez des pseudos et demandez l’accord de chacun.</p>
+<div id="member-list" class="member-list"></div>
+<h3>2. Donner des feuilles</h3>
+<form id="vote-form" class="jury-form">
+<label>Qui vote ?<select id="voter" required></select></label>
+<label>Qui reçoit les feuilles ?<select id="recipient" required></select></label>
+<label>Note écologique<select id="leaf-score"><option value="5">🌿🌿🌿🌿🌿 Légende verte</option><option value="4">🌿🌿🌿🌿 Super élan</option><option value="3" selected>🌿🌿🌿 En bonne voie</option><option value="2">🌿🌿 Petit départ</option><option value="1">🌿 Graine en pousse</option></select></label>
+<label>Badge rigolo<select id="leaf-badge"><option>Champion·ne du tri</option><option>As du robinet</option><option>Pro des restes</option><option>Gardien·ne des lumières</option><option>Star de la seconde main</option></select></label>
+<button class="jury-btn" id="vote-submit" type="submit">Envoyer les feuilles ↗</button>
+</form>
+<p id="jury-message" class="jury-message" role="status" aria-live="polite"></p>
+</div>
+<div class="jury-box jury-results"><h3>Le tableau de la coloc</h3><div id="jury-board"></div>
+<div class="jury-share"><h3>Partager le tableau</h3><p class="jury-small">Créez un lien avec les pseudos et les votes actuels. Toute personne ayant le lien peut les lire et importer une copie. Les changements ne se synchronisent pas automatiquement.</p>
+<button type="button" class="jury-btn" id="share-jury">Créer un lien</button>
+<div id="share-field" hidden><label for="jury-url">Lien à envoyer</label><input id="jury-url" readonly><button type="button" class="jury-btn" id="copy-jury">Copier</button></div>
+</div>
+<div id="import-jury" class="jury-share" hidden><p>Un tableau partagé est disponible. L’importer fusionnera ses votes avec ceux de ce navigateur.</p><button class="jury-btn" id="accept-jury" type="button">Importer</button> <button class="jury-btn" id="skip-jury" type="button">Ignorer</button></div>
+</div>
+</div>
 </section>
 <section class="challenge" id="defi" aria-labelledby="challenge-title">
 <div><div class="kicker"><span class="kicker-line"></span> À PLUSIEURS C’EST MIEUX</div><h2 id="challenge-title">Le défi coloc<span class="period">.</span></h2><p>Une semaine pour installer de bonnes habitudes. Cochez les missions au fur et à mesure.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" aria-live="polite"></div></div>
