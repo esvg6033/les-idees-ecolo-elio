@@ -91,3 +91,111 @@ $('#quiz-panel').addEventListener('click',e=>{
  }
 });
 showQuiz();
+
+
+// Le jeu des colocataires
+const juryBadges=['Champion·ne du tri','As du robinet','Pro des restes','Gardien·ne des lumières','Star de la seconde main'];
+const juryKey='elio-jury-v1';
+const juryNorm=s=>s.trim().toLocaleLowerCase('fr');
+const juryClean=s=>typeof s==='string'?s.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24):'';
+const juryEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function juryValidate(raw){
+ const out={members:[],votes:[]};
+ if(!raw||!Array.isArray(raw.members)||!Array.isArray(raw.votes))return out;
+ for(const v of raw.members.slice(0,100)){
+  const name=juryClean(v);
+  if(name&&out.members.length<30&&!out.members.some(n=>juryNorm(n)===juryNorm(name)))out.members.push(name);
+ }
+ const names=new Set(out.members.map(juryNorm)),votes=new Map();
+ for(const v of raw.votes.slice(0,2000)){
+  if(!v||typeof v.from!=='string'||typeof v.to!=='string')continue;
+  const from=juryNorm(v.from),to=juryNorm(v.to);
+  if(!names.has(from)||!names.has(to)||from===to||!Number.isInteger(v.score)||v.score<1||v.score>5||!Number.isInteger(v.badge)||v.badge<0||v.badge>=juryBadges.length||!Number.isFinite(v.at))continue;
+  const key=JSON.stringify([from,to]),old=votes.get(key);
+  if(!old||v.at>=old.at)votes.set(key,{from,to,score:v.score,badge:v.badge,at:v.at});
+ }
+ out.votes=[...votes.values()];return out;
+}
+let jury=juryValidate(read(juryKey)),pendingJury=null;
+function juryNotice(message){$('#jury-message').textContent=message}
+function jurySave(){write(juryKey,jury);$('#share-field').hidden=true;renderJury()}
+function juryOptions(select,previous){
+ select.replaceChildren();
+ if(!jury.members.length)select.add(new Option('Ajoutez un pseudo',''));
+ for(const name of jury.members)select.add(new Option(name,juryNorm(name)));
+ if(jury.members.some(n=>juryNorm(n)===previous))select.value=previous;
+}
+function renderJury(){
+ const from=$('#voter').value,to=$('#recipient').value;
+ juryOptions($('#voter'),from);juryOptions($('#recipient'),to);
+ if($('#voter').value===$('#recipient').value&&jury.members.length>1)$('#recipient').selectedIndex=1;
+ $('#vote-submit').disabled=jury.members.length<2;
+ $('#member-list').innerHTML=jury.members.map((n,i)=>'<span class="member-chip">'+juryEscape(n)+' <button type="button" class="member-remove" data-remove-member="'+i+'" aria-label="Retirer '+juryEscape(n)+'">×</button></span>').join('');
+ $('#jury-board').innerHTML=jury.members.length?jury.members.map(n=>{
+  const votes=jury.votes.filter(v=>v.to===juryNorm(n)),avg=votes.length?votes.reduce((s,v)=>s+v.score,0)/votes.length:0;
+  const badges=[...new Set(votes.map(v=>juryBadges[v.badge]))];
+  return '<div class="jury-entry"><strong>'+juryEscape(n)+'</strong><p>'+(votes.length?'🌿 '+avg.toLocaleString('fr',{maximumFractionDigits:1})+' / 5 · '+votes.length+' vote(s)':'🌱 En attente de feuilles')+'</p>'+(badges.length?'<p>'+badges.map(juryEscape).join(' · ')+'</p>':'')+'</div>';
+ }).join(''):'<p class="jury-small">Le tableau attend ses premiers colocs !</p>';
+ $('#share-jury').disabled=!jury.members.length;
+}
+$('#member-form').addEventListener('submit',e=>{
+ e.preventDefault();const name=juryClean($('#member-name').value);
+ if(!name){juryNotice('Choisis un pseudo.');return}
+ if(jury.members.some(n=>juryNorm(n)===juryNorm(name))){juryNotice('Ce pseudo est déjà dans la coloc.');return}
+ if(jury.members.length>=30){juryNotice('La coloc accueille déjà 30 pseudos.');return}
+ jury.members.push(name);$('#member-name').value='';jurySave();juryNotice(name+' rejoint la coloc 🌱');
+});
+$('#member-list').addEventListener('click',e=>{
+ const b=e.target.closest('[data-remove-member]');if(!b)return;
+ const name=jury.members[Number(b.dataset.removeMember)];if(!name)return;
+ if(!confirm('Retirer ce pseudo et les votes associés de ce tableau ?'))return;
+ const key=juryNorm(name);jury.members=jury.members.filter(n=>juryNorm(n)!==key);jury.votes=jury.votes.filter(v=>v.from!==key&&v.to!==key);
+ jurySave();juryNotice('Pseudo retiré du tableau.');
+});
+$('#vote-form').addEventListener('submit',e=>{
+ e.preventDefault();const from=$('#voter').value,to=$('#recipient').value;
+ if(!from||!to||from===to){juryNotice('Choisis deux pseudos différents.');return}
+ const vote={from,to,score:Number($('#leaf-score').value),badge:$('#leaf-badge').selectedIndex,at:Date.now()};
+ const i=jury.votes.findIndex(v=>v.from===from&&v.to===to);
+ if(i<0)jury.votes.push(vote);else jury.votes[i]=vote;
+ jurySave();juryNotice(i<0?'Feuilles envoyées ! 🌿':'Vote mis à jour 🌿');
+});
+function juryEncode(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ let binary='';for(const b of bytes)binary+=String.fromCharCode(b);
+ return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function juryDecode(s){
+ if(s.length>100000||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Lien invalide');
+ const binary=atob(s.replace(/-/g,'+').replace(/_/g,'/'));
+ return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
+}
+$('#share-jury').addEventListener('click',()=>{
+ const url=new URL(location.href);url.hash='coloc='+juryEncode(jury);
+ $('#jury-url').value=url.href;$('#share-field').hidden=false;
+ $('#jury-url').focus();$('#jury-url').select();
+});
+$('#copy-jury').addEventListener('click',async()=>{
+ const input=$('#jury-url');input.focus();input.select();
+ try{await navigator.clipboard.writeText(input.value);juryNotice('Lien copié !')}catch{juryNotice('Sélectionne et copie le lien affiché.')}
+});
+function juryCheckLink(){
+ pendingJury=null;$('#import-jury').hidden=true;
+ if(!location.hash.startsWith('#coloc='))return;
+ try{
+  const raw=juryDecode(location.hash.slice(7));
+  if(!raw||!Array.isArray(raw.members)||!Array.isArray(raw.votes))throw Error('invalid');
+  pendingJury=juryValidate(raw);$('#import-jury').hidden=false;
+  $('#jury').scrollIntoView();
+ }catch{juryNotice('Ce lien de partage est invalide.');$('#jury').scrollIntoView()}
+}
+function juryCloseImport(){pendingJury=null;$('#import-jury').hidden=true;history.replaceState(null,'',location.pathname+location.search+'#jury')}
+$('#accept-jury').addEventListener('click',()=>{
+ if(!pendingJury)return;
+ const merged=juryValidate({members:[...jury.members,...pendingJury.members],votes:[...jury.votes,...pendingJury.votes]});
+ jury=merged;juryCloseImport();jurySave();juryNotice('Tableau importé et fusionné 🌱');
+});
+$('#skip-jury').addEventListener('click',juryCloseImport);
+window.addEventListener('hashchange',juryCheckLink);
+window.addEventListener('storage',e=>{if(e.key===juryKey){jury=juryValidate(read(juryKey));$('#share-field').hidden=true;renderJury()}});
+renderJury();juryCheckLink();
